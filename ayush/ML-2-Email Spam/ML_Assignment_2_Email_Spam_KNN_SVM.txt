@@ -1,0 +1,98 @@
+# Assignment 2: Email Spam Classification using KNN and SVM
+# Download emails.csv from:
+# https://www.kaggle.com/datasets/balaka18/email-spam-classification-dataset-csv
+# Keep emails.csv in the same folder as this program.
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import normalize
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+from sklearn.metrics import r2_score, mean_squared_error
+
+# 1. Load and clean the dataset
+df = pd.read_csv("emails.csv")
+print("Original dataset shape:", df.shape)
+print("Missing values:", df.isnull().sum().sum())
+df = df.dropna().drop_duplicates()
+print("Cleaned dataset shape:", df.shape)
+print("Email classes (0 = Not Spam, 1 = Spam):")
+print(df["Prediction"].value_counts())
+
+# 2. Separate features (word counts) and target (spam label)
+X = df.drop(columns=["Email No.", "Prediction"])
+y = df["Prediction"]
+X = normalize(X)  # Reduce the effect of different email lengths
+
+# 3. Split data: 75% training, 25% testing
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42, stratify=y)
+print("Training emails:", len(y_train))
+print("Testing emails:", len(y_test))
+
+# 4. Train and evaluate both classifiers
+models = {"KNN": KNeighborsClassifier(n_neighbors=7), "SVM": SVC()}
+scores = []
+
+for name, model in models.items():
+    model.fit(X_train, y_train)
+    pred = model.predict(X_test)
+    acc = accuracy_score(y_test, pred)
+    scores.append(acc)
+
+    print("\n", name, "Results")
+    print("Accuracy:", round(acc * 100, 2), "%")
+    print("Confusion Matrix:\n", confusion_matrix(y_test, pred, labels=[0, 1]))
+    print(classification_report(y_test, pred, labels=[0, 1],
+          target_names=["Not Spam", "Spam"], zero_division=0))
+
+    # Extra metrics mentioned in the assignment (not standard for classification)
+    print("R2 (on binary labels):", round(r2_score(y_test, pred), 4))
+    print("RMSE (on binary labels):", round(mean_squared_error(y_test, pred)**0.5, 4))
+
+    print("First test email - Actual:", "Spam" if y_test.iloc[0] else "Not Spam")
+    print("First test email - Predicted:", "Spam" if pred[0] else "Not Spam")
+
+# 5. Compare the models
+plt.bar(list(models), scores)
+plt.ylim(0, 1)
+plt.ylabel("Accuracy")
+plt.title("KNN vs SVM")
+plt.show()
+
+# THEORY:
+# Binary classification predicts one of two classes: 0 or 1.
+# Here, 0 means Not Spam (normal) and 1 means Spam (abnormal).
+# The dataset contains word counts, not raw email text.
+# Email No. is an identifier and Prediction is the target column.
+# Normalization adjusts each email's word-count vector to unit length.
+# KNN: Finds the 7 nearest training emails and uses majority voting.
+# SVM: Finds a decision boundary with a maximum margin between classes.
+# The default SVC uses an RBF kernel to allow nonlinear boundaries.
+# Accuracy = correct predictions / total predictions.
+# Precision = TP / (TP + FP): how many predicted spam emails are spam.
+# Recall = TP / (TP + FN): how many actual spam emails are detected.
+# F1-score = harmonic mean of precision and recall.
+# Confusion matrix: [[TN, FP], [FN, TP]] (actual rows, predicted columns).
+# R2 and RMSE are regression metrics, printed only because the assignment
+# mentions them. On 0/1 predictions, RMSE = sqrt(1 - accuracy).
+# Prefer F1-score, precision, recall and accuracy for classification.
+# Higher accuracy/F1 and lower misclassification counts are desirable.
+# KNN stores training samples and compares distances during prediction.
+# SVM learns a boundary from training data before predicting.
+# Both are supervised learning algorithms.
+# Input: emails.csv with word counts and known labels.
+# Output: predicted spam labels, evaluation metrics and accuracy graph.
+#
+# SAMPLE OUTPUT (actual test on the 190 complete uploaded records):
+# Training emails: 142; Testing emails: 48
+# KNN Accuracy: 81.25%; Confusion Matrix: [[31, 4], [5, 8]]
+# SVM Accuracy: 83.33%; Confusion Matrix: [[34, 1], [7, 6]]
+# KNN spam F1-score: 0.64; SVM spam F1-score: 0.60 (rounded).
+# The full Kaggle dataset has 5172 rows and 3002 columns.
+# Uploaded data matches the published schema/sample but is incomplete.
+# The final row was truncated and excluded from testing.
+# Full Kaggle CSV could not be downloaded; full-data scores may differ.
+# Use the original emails.csv for the practical, not the pasted subset.

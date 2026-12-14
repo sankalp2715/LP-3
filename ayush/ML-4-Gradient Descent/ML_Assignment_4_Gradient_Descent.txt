@@ -1,0 +1,72 @@
+# Assignment 4: Gradient Descent Algorithm
+# Install if needed: pip install numpy matplotlib
+# No dataset or requirements.txt is needed.
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Function to minimize
+def f(x):
+    return (x + 3)**2
+
+# Starting values
+x = 2
+learning_rate = 0.1
+steps = [x]
+
+print("Function: y = (x + 3)^2")
+print("Starting x:", x)
+print("Learning rate:", learning_rate)
+
+# Gradient descent
+for i in range(100):
+    gradient = 2 * (x + 3)
+    x = x - learning_rate * gradient
+    steps.append(x)
+
+print("Number of iterations:", len(steps) - 1)
+print("Minimum at x:", round(x, 6))
+print("Minimum value of y:", round(f(x), 6))
+
+# Plot the function and gradient descent steps
+x_values = np.linspace(min(-6, min(steps)), max(3, max(steps)), 200)
+plt.plot(x_values, f(x_values), label="y = (x + 3)^2")
+plt.plot(steps, [f(s) for s in steps], "ro-", label="Gradient descent")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Gradient Descent")
+plt.legend()
+plt.show()
+
+# THEORY:
+# Gradient Descent is an optimization algorithm used to minimize a function.
+# It repeatedly moves in the opposite direction of the gradient (slope).
+# Function: y = (x + 3)^2
+# Derivative: dy/dx = 2 * (x + 3)
+# Update rule: x = x - learning_rate * gradient
+# Learning rate controls how much x changes in each iteration.
+# Starting at x = 2, the first gradient is 10.
+# First update: x = 2 - 0.1 * 10 = 1.0
+# The function is convex, so x = -3 is its unique local and global minimum.
+# At x = -3, the minimum value of y is 0.
+# Time complexity: O(t), where t is the number of iterations.
+# Space complexity: O(t) for storing the steps (O(1) without history).
+# Applications: Linear regression, logistic regression, neural networks.
+#
+# VIVA:
+# What is a gradient? The slope or derivative of a function.
+# Why subtract the gradient? To move towards a lower function value.
+# What is a learning rate? The size of each update.
+# What happens if it is too small? Convergence becomes slow.
+# What happens if it is too large? The algorithm may overshoot or diverge.
+# What is convergence? Approaching a stable minimum.
+#
+# SAMPLE OUTPUT:
+# Function: y = (x + 3)^2
+# Starting x: 2
+# Learning rate: 0.1
+# Number of iterations: 100
+# Minimum at x: -3.0
+# Minimum value of y: 0.0
+# A graph of the function and optimization path is also displayed.
+# The displayed minimum is rounded; gradient descent approaches it numerically.

@@ -1,0 +1,88 @@
+# Assignment 3: Bank Customer Churn using Neural Network (ANN)
+# Install only these packages if needed:
+# python -m pip install pandas scikit-learn
+# Download Churn_Modelling.csv from:
+# https://www.kaggle.com/datasets/barelydedicated/bank-customer-churn-modeling
+# Keep the CSV in the same folder as this program.
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report, r2_score, mean_squared_error
+
+# 1. Load and clean data
+df = pd.read_csv('Churn_Modelling.csv')
+print('Dataset shape:', df.shape)
+print('Missing values:', df.isnull().sum().sum())
+df = df.dropna().drop_duplicates()
+
+# 2. Separate input features and target
+X = df.drop(columns=['RowNumber', 'CustomerId', 'Surname', 'Exited'])
+X = pd.get_dummies(X, columns=['Geography', 'Gender'])
+y = df['Exited']
+
+# 3. Split into 80% training and 20% testing data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y)
+
+# 4. Scale features using training data only
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+# 5. Train a neural network with two hidden layers
+model = MLPClassifier(hidden_layer_sizes=(16, 8), activation='relu',
+                      max_iter=500, random_state=42)
+model.fit(X_train, y_train)
+
+# 6. Predict and evaluate
+pred = model.predict(X_test)
+print('\nAccuracy:', round(accuracy_score(y_test, pred) * 100, 2), '%')
+print('Confusion matrix:\n', confusion_matrix(y_test, pred, labels=[0, 1]))
+print('Classification report:\n', classification_report(y_test, pred,
+      labels=[0, 1], target_names=['Stay', 'Leave'], zero_division=0))
+print('R2:', round(r2_score(y_test, pred), 4))
+print('RMSE:', round(mean_squared_error(y_test, pred) ** 0.5, 4))
+
+# Compare with a simple majority-class baseline
+print('Baseline accuracy:', round((y_test == y_train.mode()[0]).mean() * 100, 2), '%')
+
+# 7. Predict one unseen customer from the test set
+print('\nPredicted customer status:', 'Leave' if pred[0] == 1 else 'Stay')
+print('Actual customer status:', 'Leave' if y_test.iloc[0] == 1 else 'Stay')
+
+# THEORY AND VIVA
+# ANN (Artificial Neural Network) learns patterns using connected neurons.
+# MLP (Multilayer Perceptron) is a feed-forward neural network.
+# Input layer: Customer features such as age, balance and credit score.
+# Hidden layers: 16 and 8 neurons, using ReLU activation.
+# Output layer: Binary classification (0 = Stay, 1 = Leave).
+# ReLU: Returns max(0, x). It helps learn nonlinear patterns.
+# For binary classification MLP uses a logistic output and log loss.
+# Adam: Default optimizer; updates weights to reduce prediction error.
+# One-hot encoding: Converts categories into separate 0/1 columns.
+# StandardScaler: Centers and scales features using training statistics.
+# Epoch: One complete pass through the training data.
+# Accuracy: Fraction of correctly classified customers.
+# Precision: Of predicted churners, how many actually churned?
+# Recall: Of actual churners, how many were detected?
+# F1-score: Harmonic mean of precision and recall.
+# Confusion matrix: [[TN, FP], [FN, TP]]; positive class is Leave.
+# R2 and RMSE are regression metrics, included only as requested by the
+# assignment on binary predictions. Prefer classification metrics.
+# Baseline: Predicting the most frequent class; useful for comparison.
+# No TensorFlow, Keras or requirements.txt is needed for this ANN.
+# The dataset has an Exited label but no dates establishing a six-month
+# prediction window. This program predicts churn, not a verified horizon.
+# Results depend on the dataset and train/test split.
+# EXECUTION CHECK (synthetic test data, NOT the Kaggle dataset):
+# Dataset shape: (1201, 14); missing values: 1.
+# After removing one missing row and one duplicate: 1199 rows.
+# Accuracy: 81.67%; baseline: 53.75%; R2: 0.2625; RMSE: 0.4282.
+# Confusion matrix: [[101, 28], [16, 95]].
+# The program completed, but the optimizer reached its 500-iteration
+# limit on the synthetic data (convergence warning). These scores are
+# NOT real bank churn results. Run with the original Kaggle CSV for those.
+# The supplied CSV was an email spam dataset, not bank customer data.
+# Full Kaggle download was unavailable in the testing environment.

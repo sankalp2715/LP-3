@@ -1,0 +1,106 @@
+# Assignment 1: Uber Fare Prediction
+# Dataset: https://www.kaggle.com/datasets/yasserh/uber-fares-dataset
+# Download and extract uber.csv into the current working folder.
+# If needed: pip install pandas numpy matplotlib scikit-learn
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_squared_error, r2_score
+
+# 1. Load and understand the dataset
+df = pd.read_csv('uber.csv')
+print('Original dataset shape:', df.shape)
+print(df.head())
+print('\nMissing values:\n', df.isnull().sum())
+
+# 2. Clean the data (NYC trips, valid fares and passengers)
+df = df.dropna()
+df = df[(df.fare_amount > 0) & df.passenger_count.between(1, 6)]
+for col in ['pickup_latitude', 'dropoff_latitude']:
+    df = df[df[col].between(40, 42)]
+for col in ['pickup_longitude', 'dropoff_longitude']:
+    df = df[df[col].between(-75, -72)]
+
+# Approximate straight-line distance in km near New York
+# 1 degree latitude = 111 km; 1 degree longitude = about 84 km
+def distance(lat1, lon1, lat2, lon2):
+    return np.sqrt(((lat2 - lat1) * 111)**2 + ((lon2 - lon1) * 84)**2)
+
+df['distance'] = distance(df.pickup_latitude, df.pickup_longitude,
+                          df.dropoff_latitude, df.dropoff_longitude)
+df = df[df.distance.between(0.01, 100)]
+print('\nCleaned dataset shape:', df.shape)
+print('\nCorrelation:\n', df[['distance', 'passenger_count', 'fare_amount']].corr())
+
+# 3. Select inputs (X) and target (y)
+X = df[['distance', 'passenger_count']]
+y = df['fare_amount']
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+
+# 4. Train and compare both models
+lr = LinearRegression()
+rf = RandomForestRegressor(n_estimators=50, max_depth=12, random_state=42)
+
+for name, model in [('Linear Regression', lr), ('Random Forest', rf)]:
+    model.fit(X_train, y_train)
+    pred = model.predict(X_test)
+    print('\n' + name)
+    print('R2 Score:', round(r2_score(y_test, pred), 4))
+    print('RMSE:', round(np.sqrt(mean_squared_error(y_test, pred)), 4))
+
+# 5. Predict a new ride (hardcoded pickup and drop-off)
+km = distance(40.75, -73.99, 40.78, -73.96)
+ride = pd.DataFrame([[km, 1]], columns=X.columns)
+print('\nNew ride distance (km):', round(km, 2))
+print('Passenger count: 1')
+print('Linear Regression fare ($):', round(lr.predict(ride)[0], 2))
+print('Random Forest fare ($):', round(rf.predict(ride)[0], 2))
+
+# 6. Identify fare outliers and visualize fare versus distance
+plt.boxplot(df['fare_amount'])
+plt.title('Fare Boxplot')
+plt.ylabel('Fare ($)')
+plt.show()
+
+plt.scatter(df['distance'], df['fare_amount'], s=3, alpha=0.3)
+plt.xlabel('Distance (km)')
+plt.ylabel('Fare ($)')
+plt.title('Uber Fare vs Distance')
+plt.show()
+
+# THEORY / VIVA
+# Regression predicts a continuous numeric value, here the fare.
+# Linear Regression fits a linear equation between inputs and fare.
+# Random Forest Regression averages predictions from decision trees.
+# Random Forest can learn nonlinear relationships; depth is limited
+# here to reduce overfitting and keep practical execution fast.
+# X = input features (distance and passenger count).
+# y = target variable (fare_amount).
+# 80% of data trains the models; 20% tests unseen rides.
+# R2 measures fit relative to predicting the mean. Higher is better;
+# it can be negative. RMSE is the typical size of prediction errors
+# in fare units, with larger errors penalized more. Lower is better.
+# Missing values and invalid NYC coordinates, fares and passenger
+# counts are removed. The distance is an approximation, not road
+# distance. Dates and ID columns are not used to keep the code simple.
+# This is an educational historical fare model, not a live Uber quote.
+
+# DATASET VERIFICATION AND TEST RUN
+# The given URL was incomplete; the corrected Kaggle URL is above.
+# The uploaded notebook describes 200,000 rows and 9 columns.
+# The pasted CSV has 6,275 complete data rows and one truncated row.
+# Its header and first five records match the notebook preview.
+# The complete Kaggle CSV could not be downloaded in this environment,
+# so full equality could not be checked. Use the full Kaggle uber.csv
+# for the final practical. The following actual results are only from
+# testing the 6,275 complete pasted rows (6,076 after cleaning):
+# Linear Regression: R2 = 0.7818, RMSE = 4.1787
+# Random Forest: R2 = 0.7120, RMSE = 4.8007
+# New ride distance: 4.18 km; passenger count: 1
+# Predicted fares: Linear Regression $13.32, Random Forest $11.72
+# Results will differ with the full dataset.

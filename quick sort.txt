@@ -1,0 +1,68 @@
+import random
+
+
+def partition(a, low, high):
+    pivot = a[high]
+    i = low - 1
+    steps = 0
+
+    for j in range(low, high):
+        steps += 1
+
+        if a[j] <= pivot:
+            i += 1
+            a[i], a[j] = a[j], a[i]
+
+    a[i + 1], a[high] = a[high], a[i + 1]
+
+    return i + 1, steps
+
+
+def quickSort(a, low, high, randomized):
+    if low >= high:
+        return 0
+
+    if randomized:
+        r = random.randint(low, high)
+        a[r], a[high] = a[high], a[r]
+
+    p, steps = partition(a, low, high)
+
+    steps += quickSort(a, low, p - 1, randomized)
+    steps += quickSort(a, p + 1, high, randomized)
+
+    return steps
+
+
+def main():
+    try:
+        n = int(input("Enter number of elements: "))
+
+        if n <= 0:
+            print("Invalid number of elements!")
+            return
+
+        a = list(map(int, input(f"Enter {n} integers: ").split()))
+
+        if len(a) != n:
+            print("Invalid number of elements!")
+            return
+
+    except ValueError:
+        print("Invalid input! Enter integers only.")
+        return
+
+    b = a.copy()
+
+    detSteps = quickSort(a, 0, n - 1, False)
+    randSteps = quickSort(b, 0, n - 1, True)
+
+    print("\nDeterministic Quick Sort:", *a)
+    print("Deterministic comparisons:", detSteps)
+
+    print("\nRandomized Quick Sort:", *b)
+    print("Randomized comparisons:", randSteps)
+
+
+if __name__ == "__main__":
+    main()

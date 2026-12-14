@@ -1,0 +1,93 @@
+# Assignment 5: Diabetes Classification using KNN
+# Install if needed: pip install pandas numpy scikit-learn
+# Dataset: https://www.kaggle.com/datasets/abdallamahgoub/diabetes
+# Keep diabetes.csv in the same folder as the program.
+
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import confusion_matrix, accuracy_score, precision_score, recall_score, f1_score
+
+# Load and clean dataset
+data = pd.read_csv('diabetes.csv')
+print('Dataset shape:', data.shape)
+print(data.head())
+print('Missing values:\n', data.isnull().sum())
+
+# Zero means missing for these five measurements
+cols = ['Glucose', 'BloodPressure', 'SkinThickness', 'Insulin', 'BMI']
+data[cols] = data[cols].replace(0, np.nan)
+
+# Features and target
+X = data.drop('Outcome', axis=1)
+y = data['Outcome']
+
+# Split into 80% training and 20% testing
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=0)
+
+# Fill missing values, scale features and train KNN
+knn = make_pipeline(SimpleImputer(strategy='mean'),
+                    StandardScaler(), KNeighborsClassifier(n_neighbors=5))
+knn.fit(X_train, y_train)
+
+# Predict and evaluate
+pred = knn.predict(X_test)
+accuracy = accuracy_score(y_test, pred)
+print('\nConfusion Matrix:\n', confusion_matrix(y_test, pred))
+print('Accuracy:', round(accuracy, 4))
+print('Error Rate:', round(1 - accuracy, 4))
+print('Precision:', round(precision_score(y_test, pred, zero_division=0), 4))
+print('Recall:', round(recall_score(y_test, pred, zero_division=0), 4))
+print('F1 Score:', round(f1_score(y_test, pred, zero_division=0), 4))
+print('First test prediction:', 'Diabetes' if pred[0] == 1 else 'No diabetes')
+
+# THEORY
+# KNN is a supervised machine learning algorithm.
+# It finds the K closest training samples using distance.
+# It assigns the class with the majority of votes.
+# K = 5 means five nearest neighbors are considered.
+# Outcome: 0 = no diabetes, 1 = diabetes.
+# StandardScaler puts features on comparable scales.
+# SimpleImputer fills missing values using training-set means.
+# Pipeline fits preprocessing on training data only, avoiding leakage.
+# Confusion matrix: [[TN, FP], [FN, TP]].
+# Accuracy = (TP + TN) / total.
+# Error rate = 1 - accuracy.
+# Precision = TP / (TP + FP).
+# Recall = TP / (TP + FN).
+# F1 = 2 * precision * recall / (precision + recall).
+# Brute-force KNN prediction per sample: O(n*d) distance calculations
+# plus neighbor selection, where n = training rows and d = features.
+# Training storage: O(n*d).
+# This is an educational classifier, not a medical diagnostic tool.
+
+# ACTUAL TEST OUTPUT (uploaded 768-row dataset)
+# Confusion Matrix:
+# [[89 18]
+#  [16 31]]
+# Accuracy: 0.7792 (77.92%)
+# Error Rate: 0.2208
+# Precision: 0.6327
+# Recall: 0.6596
+# F1 Score: 0.6458
+# First test prediction: Diabetes
+
+# DATASET VERIFICATION
+# Uploaded CSV: 768 rows, 9 columns, 500 class 0 and 268 class 1.
+# No missing CSV cells or duplicate rows; some measurements are zero.
+# Published descriptions of the specified Kaggle dataset match the
+# dimensions and column names. Direct Kaggle download was unavailable,
+# so exact row-by-row equivalence could not be verified.
+# Tested using the full uploaded file, renamed diabetes.csv.
+
+# VIVA
+# Q: Why is scaling necessary? A: KNN depends on distances.
+# Q: Why choose an odd K? A: Reduces ties in binary classification.
+# Q: What is a false negative? A: Actual class 1 predicted as class 0.
+# Q: What is supervised learning? A: Learning from labeled examples.
+# Q: Why split data? A: To evaluate on previously unseen examples.

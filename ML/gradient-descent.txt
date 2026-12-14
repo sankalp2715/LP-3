@@ -1,0 +1,38 @@
+# Gradient Descent Algorithm
+
+# Define the function
+def function(x):
+    return (x + 3) ** 2
+
+
+# Derivative of the function
+def derivative(x):
+    return 2 * (x + 3)
+
+
+# Initial value
+x = 2
+
+# Learning rate
+learning_rate = 0.1
+
+# Number of iterations
+iterations = 1000
+
+# Gradient Descent
+for i in range(iterations):
+
+    grad = derivative(x)
+
+    # Update x
+    x = x - learning_rate * grad
+
+    # Stop when gradient is very small
+    if abs(grad) < 0.000001:
+        break
+
+
+# Display result
+print("Minimum value of x:", x)
+print("Minimum value of y:", function(x))
+print("Number of iterations:", i + 1)
