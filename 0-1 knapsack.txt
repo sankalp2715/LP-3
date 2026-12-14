@@ -1,0 +1,93 @@
+from fractions import Fraction
+
+items = []
+best = 0
+
+
+def bound(i, remaining, profit):
+    for j in range(i, len(items)):
+        weight, value = items[j]
+
+        if weight <= remaining:
+            remaining -= weight
+            profit += value
+        else:
+            profit += value * remaining // weight
+            break
+
+    return profit
+
+
+def solve(i, remaining, profit):
+    global best
+
+    best = max(best, profit)
+
+    if i == len(items) or bound(i, remaining, profit) <= best:
+        return
+
+    weight, value = items[i]
+
+    if weight <= remaining:
+        solve(i + 1, remaining - weight, profit + value)
+
+    solve(i + 1, remaining, profit)
+
+
+def dynamicKnapsack(capacity):
+    dp = [0] * (capacity + 1)
+
+    for weight, value in items:
+        for w in range(capacity, weight - 1, -1):
+            dp[w] = max(dp[w], value + dp[w - weight])
+
+    return dp[capacity]
+
+
+def main():
+    global best
+
+    items.clear()
+    best = 0
+
+    try:
+        n = int(input("Enter number of items: "))
+
+        if n <= 0:
+            print("Invalid number of items!")
+            return
+
+        print("Enter weight and value of each item:")
+
+        for i in range(n):
+            weight, value = map(int, input(f"Item {i + 1}: ").split())
+
+            if weight <= 0 or value < 0:
+                print("Invalid weight or value!")
+                return
+
+            items.append((weight, value))
+
+        capacity = int(input("Enter knapsack capacity: "))
+
+        if capacity < 0:
+            print("Invalid capacity!")
+            return
+
+    except (ValueError, EOFError):
+        print("Invalid input! Enter integers only.")
+        return
+
+    dpProfit = dynamicKnapsack(capacity)
+
+    items.sort(key=lambda item: Fraction(item[1], item[0]),
+               reverse=True)
+
+    solve(0, capacity, 0)
+
+    print("\nMaximum profit (Dynamic Programming):", dpProfit)
+    print("Maximum profit (Branch and Bound):", best)
+
+
+if __name__ == "__main__":
+    main()
