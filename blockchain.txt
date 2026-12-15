@@ -1,3 +1,4 @@
+
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
@@ -38,6 +39,10 @@ contract StudentData {
     // Function to get total number of students
     function getStudentCount() public view returns (uint) {
         return students.length;
+    }
+
+    // Receive Ether directly
+    receive() external payable {
     }
 
     // Payable fallback function
