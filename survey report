@@ -1,0 +1,212 @@
+BT EXPERIMENT 4 SURVEY REPORT ON TYPES OF BLOCKCHAINS AND THEIR
+REAL-TIME USE CASES
+
+AIM To study the different types of blockchains and their real-time use
+cases.
+
+1.  INTRODUCTION Blockchain is a distributed digital ledger used to
+    store information or transactions in a secure and transparent way.
+    Data is stored in blocks, and these blocks are connected using
+    cryptographic techniques. Each block generally contains transaction
+    data, a timestamp, and a reference to the previous block.
+
+2.  TYPES OF BLOCKCHAINS
+
+A. PUBLIC BLOCKCHAIN - A public blockchain is open to everyone. - Anyone
+can generally read data, submit transactions, and participate according
+to the network rules. - It is decentralised and provides transparency. -
+Examples: Bitcoin and Ethereum. - Use cases: cryptocurrency,
+decentralised finance (DeFi), NFTs, and public record systems.
+
+B. PRIVATE BLOCKCHAIN - A private blockchain is controlled by one
+organisation. - Only authorised users can access or participate in the
+network. - It provides controlled access and greater privacy. - Example:
+a private enterprise blockchain deployment using Hyperledger
+technology. - Use cases: company records, internal data sharing, banking
+operations, and supply-chain management.
+
+C. CONSORTIUM BLOCKCHAIN - A consortium blockchain is managed by a group
+of organisations. - Only selected and authorised participants can join
+or validate transactions. - Control is shared among multiple
+organisations. - Example: a blockchain network jointly operated by
+multiple banks or business organisations. - Use cases: banking, trade
+finance, insurance, and supply-chain coordination.
+
+D. HYBRID BLOCKCHAIN - A hybrid blockchain combines features of public
+and private blockchains. - Some information is kept private, while
+selected information can be made publicly verifiable. - It provides a
+balance between privacy and transparency. - Use cases: government
+services, healthcare, real estate, and business data management.
+
+3.  COMPARISON OF BLOCKCHAIN TYPES
+
+Public Blockchain: Access - Open to everyone. Control - Distributed
+among network participants. Transparency - High. Privacy - Generally
+lower because transactions may be publicly visible. Example - Bitcoin,
+Ethereum.
+
+Private Blockchain: Access - Restricted to authorised users. Control -
+One organisation. Transparency - Limited to permitted participants.
+Privacy - Higher. Example - Private enterprise blockchain.
+
+Consortium Blockchain: Access - Restricted to selected organisations or
+members. Control - Multiple organisations. Transparency - Shared among
+permitted participants. Privacy - Controlled. Example - Multi-bank or
+trade-finance network.
+
+Hybrid Blockchain: Access - A combination of public and restricted
+access. Control - Depends on the design and participating
+organisation(s). Transparency - Selected information can be public.
+Privacy - Private information remains restricted. Example - Hybrid
+enterprise or government applications.
+
+4.  REAL-TIME USE CASES OF BLOCKCHAIN
+
+5.  Banking and Finance Blockchain can support digital payments,
+    cross-border transfers, settlement, and decentralised finance
+    applications.
+
+6.  Supply Chain Management It can help track products from
+    manufacturers to distributors and retailers. This improves
+    traceability and helps verify product history.
+
+7.  Healthcare Blockchain can support secure sharing and verification of
+    healthcare records among authorised organisations.
+
+8.  Voting Systems Blockchain-based systems can be explored for
+    recording votes in a tamper-evident way. Actual voting systems still
+    require strong privacy, identity, and security safeguards.
+
+9.  Real Estate Blockchain can be used to maintain property records,
+    verify ownership history, and support digital agreements.
+
+10. NFTs and Digital Assets Blockchain can record ownership and
+    transfers of digital assets such as non-fungible tokens (NFTs).
+
+11. ADVANTAGES OF BLOCKCHAIN
+
+-   Decentralisation: control is not necessarily held by one central
+    authority.
+-   Transparency: permitted participants can verify recorded
+    transactions.
+-   Security: cryptographic methods help protect records.
+-   Immutability: confirmed records are difficult to alter without
+    detection.
+-   Traceability: transactions and asset movement can be tracked.
+-   Reduced intermediaries: some processes can operate without
+    traditional intermediaries.
+
+6.  DISADVANTAGES / LIMITATIONS
+
+-   Scalability: some networks may process transactions more slowly than
+    conventional systems.
+-   Transaction fees: users may need to pay network fees.
+-   Energy consumption: some consensus mechanisms, such as Proof of
+    Work, can use significant energy.
+-   Complexity: implementation and maintenance require technical
+    knowledge.
+-   Regulation: legal and regulatory requirements vary.
+-   Key management: losing private keys may result in loss of access to
+    assets.
+
+7.  FUTURE SCOPE Blockchain may have a growing role in digital identity,
+    healthcare information sharing, smart contracts, supply-chain
+    tracking, decentralised finance, and Internet of Things (IoT)
+    applications. Its adoption depends on security, scalability, cost,
+    usability, and regulation.
+
+8.  CONCLUSION Blockchain is a technology for maintaining shared digital
+    records using cryptographic methods and network agreement. Public,
+    private, consortium, and hybrid blockchains provide different levels
+    of access, control, transparency, and privacy. The appropriate type
+    depends on the requirements of the application. Blockchain has
+    potential applications in finance, supply chains, healthcare, real
+    estate, and digital assets.
+
+EXTERNAL VIVA QUESTIONS AND ANSWERS
+
+1.  What is blockchain? Blockchain is a distributed digital ledger that
+    stores records in connected blocks.
+
+2.  What is a block? A block is a unit that stores data, such as
+    transactions, along with information used to connect it to the
+    chain.
+
+3.  What is a blockchain? It is a sequence of linked blocks maintained
+    by a network.
+
+4.  What is decentralisation? Decentralisation means that control is
+    shared among multiple participants rather than being held by one
+    central authority.
+
+5.  What is a public blockchain? A blockchain that is generally open for
+    anyone to participate according to its rules.
+
+6.  What is a private blockchain? A blockchain in which access is
+    controlled by one organisation.
+
+7.  What is a consortium blockchain? A blockchain governed by a group of
+    organisations.
+
+8.  What is a hybrid blockchain? A blockchain that combines public and
+    private features.
+
+9.  Give two examples of public blockchains. Bitcoin and Ethereum.
+
+10. What is hashing? Hashing is the process of converting input data
+    into a fixed-length output using a hash function.
+
+11. What is a hash? A hash is the output produced by a hash function.
+
+12. What is a smart contract? A smart contract is program code deployed
+    on a blockchain that executes when its conditions are met.
+
+13. What is cryptocurrency? Cryptocurrency is a digital asset that uses
+    cryptographic techniques and may operate on a blockchain.
+
+14. What is Bitcoin? Bitcoin is a cryptocurrency that operates on a
+    public blockchain network.
+
+15. What is Ethereum? Ethereum is a blockchain platform that supports
+    smart contracts and decentralised applications.
+
+16. What is immutability? Immutability means that recorded data is
+    difficult to change without detection or network agreement.
+
+17. What is a consensus mechanism? It is a method used by network
+    participants to agree on the validity and order of transactions.
+
+18. What is Proof of Work? Proof of Work is a consensus mechanism in
+    which participants perform computational work to help validate
+    blocks.
+
+19. What is Proof of Stake? Proof of Stake is a consensus mechanism in
+    which validators are selected based partly on the cryptocurrency
+    they have staked and the network rules.
+
+20. What is an NFT? An NFT is a non-fungible token representing a unique
+    digital token recorded on a blockchain.
+
+21. What is a DApp? A decentralised application is an application that
+    uses a blockchain or smart contracts for some of its functions.
+
+22. What is DeFi? Decentralised Finance refers to financial services
+    built using blockchain-based systems, often through smart contracts.
+
+23. What is the main advantage of blockchain? It can provide shared,
+    verifiable records without requiring one central record keeper.
+
+24. What is one limitation of blockchain? Some blockchains face
+    scalability, transaction-cost, energy-use, or complexity challenges.
+
+25. How is blockchain different from a traditional database? A
+    traditional database is usually managed by a central administrator,
+    while a blockchain is generally maintained by multiple network
+    participants using agreed rules.
+
+IMPORTANT POINTS FOR PRACTICAL EXAM - Learn the four types: Public,
+Private, Consortium, and Hybrid. - Be able to explain the differences in
+access, control, transparency, and privacy. - Prepare at least three
+real-time use cases. - Remember the meaning of block, hash,
+decentralisation, smart contract, and consensus mechanism. - Revise
+advantages, limitations, and the conclusion.
